@@ -1,32 +1,57 @@
 {
   "name": "project-prism",
   "version": "0.1.0",
-  "private": true,
   "description": "Interactive knowledge graph of your projects and skills, for developer portfolios.",
   "license": "MIT",
   "type": "module",
+  "main": "./dist-lib/index.cjs",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js",
+      "require": "./dist-lib/index.cjs"
+    },
+    "./style.css": "./dist-lib/style.css"
+  },
+  "files": [
+    "dist-lib"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "prepublishOnly": "npm run build:lib"
   },
-  "dependencies": {
+  "peerDependencies": {
     "@heroicons/react": "^2.2.0",
     "d3-force": "^3.0.0",
     "framer-motion": "^11.18.2",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": ">=18",
+    "react-dom": ">=18",
     "react-force-graph-2d": "^1.29.1"
   },
   "devDependencies": {
+    "@heroicons/react": "^2.2.0",
     "@types/d3-force": "^3.0.10",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.5.5",
+    "d3-force": "^3.0.0",
+    "framer-motion": "^11.18.2",
     "postcss": "^8.5.28",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-force-graph-2d": "^1.29.1",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3",
-    "vite": "^5.4.21"
+    "vite": "^5.4.21",
+    "vite-plugin-dts": "^4.5.4"
   }
 }
